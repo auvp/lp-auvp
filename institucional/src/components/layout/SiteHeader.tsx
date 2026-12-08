@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
+import { AccountChooser } from "@/components/layout/AccountChooser";
 import { usePassouOHero } from "@/components/layout/heroHandoff";
+import { accountChooser } from "@/content/accountChooser";
 import { primaryNav } from "@/content/navigation";
-import { links } from "@/content/site";
 import { asset } from "@/lib/asset";
 import { cn } from "@/lib/cn";
 
@@ -26,6 +27,7 @@ import { cn } from "@/lib/cn";
  */
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [contaAberta, setContaAberta] = useState(false);
   const encaixado = usePassouOHero();
   const [activeSection, setActiveSection] = useState<string | null>(null);
 
@@ -143,19 +145,20 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href={links.studentArea}
-            target="_blank"
-            rel="noopener noreferrer"
+          {/* Abre a janela com área do aluno e abertura de conta. */}
+          <button
+            type="button"
+            onClick={() => setContaAberta(true)}
+            aria-haspopup="dialog"
             className={cn(
-              "hidden rounded-full border px-5 py-2.5 text-[0.8125rem] font-medium tracking-[0.06em] transition-colors duration-500 ease-out sm:inline-flex",
+              "hidden cursor-pointer rounded-full border px-5 py-2.5 text-[0.8125rem] font-medium tracking-[0.06em] transition-colors duration-500 ease-out sm:inline-flex",
               onPaper
                 ? "border-ink/25 text-ink hover:bg-ink hover:text-paper"
                 : "border-paper/35 text-paper hover:bg-paper hover:text-ink",
             )}
           >
-            Área do aluno
-          </a>
+            {accountChooser.triggerLabel}
+          </button>
 
           <button
             type="button"
@@ -205,19 +208,27 @@ export function SiteHeader() {
                 {item.label}
               </a>
             ))}
-            <a
-              href={links.studentArea}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-ink text-paper mt-5 mb-2 inline-flex justify-center rounded-full px-6 py-3.5 text-sm font-medium tracking-[0.08em] sm:hidden"
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                setContaAberta(true);
+              }}
+              aria-haspopup="dialog"
+              className="bg-ink text-paper mt-5 mb-2 inline-flex cursor-pointer justify-center rounded-full px-6 py-3.5 text-sm font-medium tracking-[0.08em] sm:hidden"
             >
-              Área do aluno
-            </a>
+              {accountChooser.triggerLabel}
+            </button>
           </div>
         </div>
       ) : null}
 
       {encaixado && !menuOpen ? <ScrollProgress /> : null}
+
+      <AccountChooser
+        open={contaAberta}
+        onClose={() => setContaAberta(false)}
+      />
     </header>
   );
 }

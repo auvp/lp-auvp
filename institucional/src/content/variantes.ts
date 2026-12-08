@@ -16,10 +16,6 @@ export const variantes: Record<
   },
   "/images/b3-listagem-auvp11.webp": { original: 1600, menores: [640, 1024] },
   "/images/btg-pactual-time.webp": { original: 1440, menores: [640, 1024] },
-  "/images/cartao-auvp-capital.webp": {
-    original: 1920,
-    menores: [640, 1024, 1600],
-  },
   "/images/ceia-ufg.webp": { original: 1600, menores: [640, 1024] },
   "/images/gdb-itinerante-belo-horizonte.webp": {
     original: 1600,
