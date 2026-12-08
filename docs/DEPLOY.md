@@ -2,13 +2,13 @@
 
 O repositório gera **um único site estático** em `dist/`, com estes endereços:
 
-| Caminho           | Origem                                                                             |
-| ----------------- | ---------------------------------------------------------------------------------- |
-| `/`               | `escola/`, a LP da Escola com Vite (em teste A/B com a institucional)              |
-| `/institucional/` | `institucional/`, Vite + React                                                     |
-| `/escola/`        | redireciona para `/` (endereço antigo da Escola)                                   |
-| `/auvp-sempre/`   | `auvp-sempre/`, HTML puro copiado                                                  |
-| `/<pagina>/`      | as demais páginas clonadas do WordPress, HTML puro copiado, com a base em `comum/` |
+| Caminho             | Origem                                                                             |
+| ------------------- | ---------------------------------------------------------------------------------- |
+| `/`                 | `institucional/`, Vite + React, copiado para a raiz pelo build                     |
+| `/institucional/`   | redireciona para `/` (os assets do institucional continuam aqui)                   |
+| `/escola/`, `/wpp/` | redirecionam para `/` (a LP da Escola saiu do ar em dez/2026)                      |
+| `/auvp-sempre/`     | `auvp-sempre/`, HTML puro copiado                                                  |
+| `/<pagina>/`        | as demais páginas clonadas do WordPress, HTML puro copiado, com a base em `comum/` |
 
 A mesma pasta serve o **GitHub Pages** e a **Vercel**. Quem monta tudo é
 `scripts/build.mjs`, chamado por `npm run build` na raiz. A lista completa, com

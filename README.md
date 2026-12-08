@@ -6,8 +6,8 @@ Repositório: [auvp/lp-escola-homolog](https://github.com/auvp/lp-escola-homolog
 
 | Endereço                                                                                                | Pasta                              | O que é                                                                                   |
 | ------------------------------------------------------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------- |
-| [/](https://escola-homolog.vercel.app/)                                                                 | `escola/`                          | LP da Escola (Vite + Tailwind 3). Em teste A/B com a institucional                        |
-| [/institucional/](https://escola-homolog.vercel.app/institucional/)                                     | `institucional/`                   | Página institucional (Vite + React)                                                       |
+| [/](https://escola-homolog.vercel.app/)                                                                 | `institucional/`                   | Home: página institucional (Vite + React), copiada para a raiz no build                   |
+| /institucional/                                                                                         | `institucional/`                   | Redireciona para `/` (os assets do institucional continuam aqui)                          |
 | [/auvp-sempre/](https://escola-homolog.vercel.app/auvp-sempre/)                                         | `auvp-sempre/`                     | AUVP Sempre                                                                               |
 | [/auvp-sempre/popup/](https://escola-homolog.vercel.app/auvp-sempre/popup/)                             | `auvp-sempre/popup/`               | Prévia do popup da AUVP Sempre que chama para a Escola (sem indexação, sem GTM)           |
 | [/auvp-sempre/ja-assinante/](https://escola-homolog.vercel.app/auvp-sempre/ja-assinante/)               | `auvp-sempre/ja-assinante/`        | Aviso para quem já tem a AUVP Sempre, com link para a Minha AUVP (sem indexação, sem GTM) |
@@ -19,7 +19,7 @@ Repositório: [auvp/lp-escola-homolog](https://github.com/auvp/lp-escola-homolog
 | [/resolva-aqui/](https://escola-homolog.vercel.app/resolva-aqui/)                                       | `resolva-aqui/`                    | Resolva aqui                                                                              |
 | [/termos-de-uso/](https://escola-homolog.vercel.app/termos-de-uso/)                                     | `termos-de-uso/`                   | Termos de uso                                                                             |
 | [/politica-de-privacidade/](https://escola-homolog.vercel.app/politica-de-privacidade/)                 | `politica-de-privacidade/`         | Política de privacidade                                                                   |
-| [/wpp/](https://escola-homolog.vercel.app/wpp/)                                                         | `escola/`                          | Cópia da LP da Escola: em dia útil, os botões do formulário vão para o WhatsApp           |
+| /wpp/                                                                                                   | n/a                                | Redireciona para `/` (era a cópia da LP da Escola para campanhas de WhatsApp)             |
 | [/a/100-mil-reais/](https://escola-homolog.vercel.app/a/100-mil-reais/)                                 | `a/100-mil-reais/`                 | Aula em vídeo: Por que sua vida muda depois de juntar R$ 100 mil                          |
 | [/a/6-mil-por-mes/](https://escola-homolog.vercel.app/a/6-mil-por-mes/)                                 | `a/6-mil-por-mes/`                 | Aula em vídeo: Como receber R$ 6.000 por mês com investimentos                            |
 | [/a/aula-etf/](https://escola-homolog.vercel.app/a/aula-etf/)                                           | `a/aula-etf/`                      | Aula em vídeo: Aula ETF                                                                   |
@@ -30,16 +30,14 @@ Repositório: [auvp/lp-escola-homolog](https://github.com/auvp/lp-escola-homolog
 | [/a/reserva-de-emergencia/](https://escola-homolog.vercel.app/a/reserva-de-emergencia/)                 | `a/reserva-de-emergencia/`         | Aula em vídeo: Onde deixar sua reserva de emergência                                      |
 | [/a/tesouro-direto/](https://escola-homolog.vercel.app/a/tesouro-direto/)                               | `a/tesouro-direto/`                | Aula em vídeo: Aula completa sobre Tesouro Direto                                         |
 
-A raiz é a LP da Escola, que antes ficava em `/escola/`; links antigos para
-`/escola/` redirecionam para `/`. Na raiz roda o teste A/B
-`escola-institucional`: metade das pessoas vê a Escola e metade a institucional.
-Para ver uma versão específica, use [/?ab=a](https://escola-homolog.vercel.app/?ab=a) (Escola) ou
-[/?ab=b](https://escola-homolog.vercel.app/?ab=b) (institucional). Ver [docs/AB-TESTING.md](docs/AB-TESTING.md).
+A raiz é a página institucional (dez/2026). O build monta o institucional em
+`/institucional/`, onde ficam os assets dele, e copia o `index.html` para a
+raiz; `/institucional/`, `/wpp/` e `/escola/` redirecionam para `/`. A LP da
+Escola saiu do ar, mas `escola/` continua no build porque o `public/` dela leva
+à raiz os ícones, as fontes e as imagens que as outras páginas usam.
 
 As páginas de `/auvp-sempre/` em diante são HTML puro, clonadas do WordPress
-(auvp.com.br). Exceção: `/wpp/` não tem pasta própria; o build copia a LP da
-Escola para lá, e o `escola/src/wpp-routing.js` troca os links do formulário
-pelo WhatsApp de segunda a sexta, fora de feriados nacionais. As aulas de `/a/`
+(auvp.com.br). As aulas de `/a/`
 são páginas de vídeo do VTurb, sem indexação.
 
 O resto deste README trata da página institucional. A LP da Escola é HTML
