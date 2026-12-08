@@ -8,8 +8,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 - **Botão do menu** "Área do aluno" vira "Já tenho conta" e abre uma janela
   com duas opções: Área do aluno (`aulasauvp.com.br/start`) e Abertura de
-  conta (`auvpcapital.com.br`, com o cartão animado). Fecha no X, no Esc ou
-  num clique fora. Eventos `conta_menu_aberto` e `conta_menu_clique`.
+  conta (`auvpcapital.com.br`), só com título e texto em cada opção. Fecha no
+  X, no Esc ou num clique fora. Eventos `conta_menu_aberto` e `conta_menu_clique`.
 - **Saem** o popup automático de abertura de conta e a dobra de abertura de
   conta (com a foto do cartão da Capital).
 - **Raul Sena**: texto com Wharton, INSEAD e Universidade da Pensilvânia e os

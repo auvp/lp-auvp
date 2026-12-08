@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import { ArrowRight } from "@/components/ui/Button";
-import { CartaoAuvp } from "@/components/ui/CartaoAuvp";
 import { accountChooser } from "@/content/accountChooser";
 
 function registrar(evento: string, extra: Record<string, string> = {}) {
@@ -86,28 +85,6 @@ export function AccountChooser({
                 }}
                 className="group bg-paper hover:bg-paper-soft flex items-center gap-5 p-5 transition-colors md:p-6"
               >
-                {opcao.id === "abertura-de-conta" ? (
-                  <CartaoAuvp className="w-12 shrink-0" />
-                ) : (
-                  <span
-                    aria-hidden
-                    className="bg-ink text-yellow flex h-[4.8rem] w-12 shrink-0 items-center justify-center rounded-[10px]"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="h-6 w-6"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <rect x="3" y="5" width="18" height="13" rx="2" />
-                      <path d="m10 9 5 2.5-5 2.5z" />
-                      <path d="M8 21h8" />
-                    </svg>
-                  </span>
-                )}
                 <span className="flex min-w-0 flex-1 flex-col gap-1">
                   <span className="text-lg font-medium">{opcao.label}</span>
                   <span className="text-graphite text-sm leading-relaxed">
