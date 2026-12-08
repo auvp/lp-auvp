@@ -1,13 +1,12 @@
 import { links } from "@/content/site";
 
 /**
- * Janela do botão "Já tenho conta" do menu: leva à área do aluno ou à abertura
- * de conta. A conta e o cartão são da AUVP Capital, não da empresa que opera
- * este site: texto a confirmar com o Compliance.
+ * Janela do botão "Já tenho conta" do menu: as duas contas em que a pessoa já
+ * pode entrar, a área do aluno e a conta de investimentos.
  */
 export const accountChooser = {
   triggerLabel: "Já tenho conta",
-  title: "Como você quer seguir?",
+  title: "Qual conta você quer acessar?",
   options: [
     {
       id: "area-do-aluno",
@@ -16,11 +15,10 @@ export const accountChooser = {
       href: links.studentArea,
     },
     {
-      id: "abertura-de-conta",
-      label: "Abertura de conta",
-      description:
-        "Abra sua conta na AUVP Capital e peça o seu cartão exclusivo de aluno. Sujeito a aprovação.",
-      href: "https://auvpcapital.com.br/",
+      id: "conta-de-investimentos",
+      label: "Conta de investimentos",
+      description: "Acompanhe seus investimentos na AUVP.",
+      href: "https://app.auvp.com.br/login",
     },
   ],
 } as const;

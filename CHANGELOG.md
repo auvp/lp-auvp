@@ -7,8 +7,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ### "Já tenho conta" no menu (dez/2026)
 
 - **Botão do menu** "Área do aluno" vira "Já tenho conta" e abre uma janela
-  com duas opções: Área do aluno (`aulasauvp.com.br/start`) e Abertura de
-  conta (`auvpcapital.com.br`), só com título e texto em cada opção. Fecha no
+  com duas opções: Área do aluno (`aulasauvp.com.br/start`) e Conta de
+  investimentos (`app.auvp.com.br/login`), só com título e texto em cada opção. Fecha no
   X, no Esc ou num clique fora. Eventos `conta_menu_aberto` e `conta_menu_clique`.
 - **Saem** o popup automático de abertura de conta e a dobra de abertura de
   conta (com a foto do cartão da Capital).
