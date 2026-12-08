@@ -97,7 +97,7 @@ export const partnerships: Partnership[] = [
     // Sem link: ainda não há endereço confirmado para ele.
     name: "Raul Sena",
     description:
-      "Fundador e CEO da AUVP e um dos maiores criadores de conteúdo sobre investimentos do país. Leva educação financeira a todo o Brasil pelo YouTube, pelas redes sociais e em participações nos principais podcasts do mercado.",
+      "Fundador e CEO da AUVP e um dos maiores criadores de conteúdo sobre investimentos do país. Nos últimos anos, passou por Wharton, INSEAD e pela Universidade da Pensilvânia para trazer à AUVP o que há de mais atual no conhecimento global. Leva educação financeira a todo o Brasil pelo YouTube, pelas redes sociais e em podcasts como Flow, Inteligência Ltda. e Irontalks.",
     photo: {
       src: "/images/raul-sena-biblioteca.webp",
       alt: "Raul Sena gravando conteúdo sobre investimentos à mesa do escritório, com a estante de livros ao fundo.",

@@ -1,7 +1,6 @@
 /*
- * Cartão AUVP do popup de abertura de conta: o mesmo cartão preto da antiga LP
- * da Escola (escola/src/style.css, .ecosys-card-black), em pé, porque o popup é
- * estreito. Um único valor animado (0→1) dirige os três brilhos (borda, olho e
+ * Cartão AUVP (janela "Já tenho conta"): o mesmo cartão preto da antiga LP da
+ * Escola (escola/src/style.css, .ecosys-card-black), em pé. Um único valor animado (0→1) dirige os três brilhos (borda, olho e
  * bandeira), então eles andam juntos e o loop não tem emenda.
  */
 @property --cartao-auvp-t {
