@@ -4,6 +4,32 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
 
+### Ajustes da diretoria na home (dez/2026)
+
+- **Logo do menu e do rodapé**: olho + "ΛUVP" no desenho atual da marca (os
+  traços do SVG da AUVP Capital) + "Escola de Investimentos" em serifa
+  (`logos/auvp-escola-olho-*.svg`).
+- **Raul Sena** abre "Parceria e presença internacional", como fundador e CEO.
+- **Apoiadores** sem o R7, em grade de 3 colunas.
+- **Rodapé**: "Orgulhosamente feito sob o sol escaldante de Goiás ☀️".
+
+### Abertura de conta na home (dez/2026)
+
+- **Dobra nova entre Iniciativas e ETFs**, com a foto do cartão do banner da
+  AUVP Capital e a chamada "Ao entrar na AUVP, você pode pedir o seu cartão
+  exclusivo." (cartão só para alunos, sujeito a aprovação). No celular a foto
+  vem em cima e o texto embaixo.
+- **Popup no canto inferior esquerdo** com o cartão AUVP animado da antiga LP
+  da Escola, em pé e equidistante das bordas do card, a chamada
+  "Aluno AUVP tem cartão exclusivo" e o botão para `auvpcapital.com.br`.
+  Abre quando a pessoa passa da 3ª dobra (Missão) ou após 15 s na página.
+- **Barra de tempo** de 12 s na base: cheia, fecha o card. Pausa sob o
+  ponteiro ou o foco. Fecha no X ou no Esc.
+- **Frequência**: no máximo 1 vez por sessão; quem fecha no X não vê de novo
+  por 7 dias. Eventos `popup_conta_aberto`, `popup_conta_clique` e
+  `popup_conta_fechado` no dataLayer. Texto em
+  `institucional/src/content/accountPopup.ts`, a confirmar com o Compliance.
+
 ### Institucional vira a home (dez/2026)
 
 - **`/` passa a ser a página institucional**, na primeira versão: foto da

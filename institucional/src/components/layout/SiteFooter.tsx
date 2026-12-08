@@ -21,9 +21,9 @@ export function SiteFooter() {
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="flex flex-col items-start gap-6">
             <img
-              src={asset("/logos/auvp-escola-serif-olho-branca.svg")}
+              src={asset("/logos/auvp-escola-olho-branca.svg")}
               alt="AUVP Escola de Investimentos"
-              width={1237}
+              width={1208}
               height={203}
               loading="lazy"
               // Pela largura, não pela altura: com o olho o logo ficou mais
@@ -32,7 +32,10 @@ export function SiteFooter() {
               className="h-auto w-72 max-w-full md:w-80"
             />
             <p className="max-w-[30ch] text-sm leading-relaxed">
-              {site.tagline}. Fundada em {site.foundingYear} por {site.founder}.
+              Orgulhosamente feito sob o sol escaldante de Goiás{" "}
+              <span role="img" aria-label="sol">
+                ☀️
+              </span>
             </p>
             <p className="eyebrow text-mist/80">{contact.address}</p>
           </div>
