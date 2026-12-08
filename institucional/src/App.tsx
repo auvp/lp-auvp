@@ -3,6 +3,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { AccountPopup } from "@/components/layout/AccountPopup";
+import { AccountOpening } from "@/components/sections/AccountOpening";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { Community } from "@/components/sections/Community";
 import { Curriculum } from "@/components/sections/Curriculum";
@@ -54,6 +55,7 @@ export function App() {
         <Community />
         <Guarantee />
         <Initiatives />
+        <AccountOpening />
         <Etfs />
         <Endorsements />
         <ClosingCta />

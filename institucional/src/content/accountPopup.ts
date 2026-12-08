@@ -5,8 +5,8 @@
  * texto a confirmar com o Compliance antes de publicar.
  */
 export const accountPopup = {
-  title: "Abra sua conta e peça o cartão AUVP",
-  description: "Mastercard Black com benefícios exclusivos.",
+  title: "Aluno AUVP tem cartão exclusivo",
+  description: "Ao entrar na AUVP, você pode pedir o seu Mastercard Black.",
   disclaimer: "Sujeito a aprovação.",
   ctaLabel: "Abrir minha conta",
   href: "https://auvpcapital.com.br/",

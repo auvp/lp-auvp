@@ -93,6 +93,18 @@ export const products: Product[] = [
 
 export const partnerships: Partnership[] = [
   {
+    // Pedido da diretoria (dez/2026): o Raul abre o bloco, como fundador e CEO.
+    // Sem link: ainda não há endereço confirmado para ele.
+    name: "Raul Sena",
+    description:
+      "Fundador e CEO da AUVP e um dos maiores criadores de conteúdo sobre investimentos do país. Leva educação financeira a todo o Brasil pelo YouTube, pelas redes sociais e em participações nos principais podcasts do mercado.",
+    photo: {
+      src: "/images/raul-sena-biblioteca.webp",
+      alt: "Raul Sena gravando conteúdo sobre investimentos à mesa do escritório, com a estante de livros ao fundo.",
+      caption: "Fundador e CEO da AUVP",
+    },
+  },
+  {
     name: "CEIA",
     description:
       "Parceria com o maior centro de pesquisa em inteligência artificial aplicada do país, na UFG. Juntos, levamos educação financeira aos pesquisadores que constroem a tecnologia do Brasil.",

@@ -26,7 +26,7 @@ export function Endorsements() {
             o `max-w-full` esmagava as logos largas a menos da metade da altura
             pedida. A restrição sempre foi de largura, não de altura.
           */}
-          <ul className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:gap-x-10">
+          <ul className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:gap-x-10">
             {endorsements.items.map((item) => (
               <li key={item.name} className="flex items-center justify-center">
                 <EndorsementLogo name={item.name} logo={item.logo} />
