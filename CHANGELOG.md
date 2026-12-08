@@ -4,6 +4,19 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
 
+### Popup de abertura de conta na home (dez/2026)
+
+- **Card no canto inferior esquerdo** com o cartão AUVP animado da antiga LP
+  da Escola, em pé e equidistante das bordas do card, a chamada
+  "Abra sua conta e peça o cartão AUVP" e o botão para `auvpcapital.com.br`.
+  Abre quando a pessoa passa da 3ª dobra (Missão) ou após 15 s na página.
+- **Barra de tempo** de 12 s na base: cheia, fecha o card. Pausa sob o
+  ponteiro ou o foco. Fecha no X ou no Esc.
+- **Frequência**: no máximo 1 vez por sessão; quem fecha no X não vê de novo
+  por 7 dias. Eventos `popup_conta_aberto`, `popup_conta_clique` e
+  `popup_conta_fechado` no dataLayer. Texto em
+  `institucional/src/content/accountPopup.ts`, a confirmar com o Compliance.
+
 ### Institucional vira a home (dez/2026)
 
 - **`/` passa a ser a página institucional**, na primeira versão: foto da

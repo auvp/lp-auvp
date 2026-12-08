@@ -1,0 +1,154 @@
+/*
+ * Cartão AUVP do popup de abertura de conta: o mesmo cartão preto da antiga LP
+ * da Escola (escola/src/style.css, .ecosys-card-black), em pé, porque o popup é
+ * estreito. Um único valor animado (0→1) dirige os três brilhos (borda, olho e
+ * bandeira), então eles andam juntos e o loop não tem emenda.
+ */
+@property --cartao-auvp-t {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.cartao-auvp {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 5 / 8;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: radial-gradient(
+    140% 140% at 50% 10%,
+    #1e1e1e 0%,
+    #050505 55%,
+    #000 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 0 28px rgba(255, 255, 255, 0.12),
+    0 12px 28px rgba(0, 0, 0, 0.7);
+  animation: cartao-auvp-brilho 5s linear infinite;
+}
+
+@keyframes cartao-auvp-brilho {
+  to {
+    --cartao-auvp-t: 1;
+  }
+}
+
+/* Brilho percorrendo só a borda do cartão. */
+.cartao-auvp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from calc(var(--cartao-auvp-t) * 360deg),
+    transparent 0%,
+    transparent 82%,
+    rgba(255, 255, 255, 0.9) 92%,
+    #fff 94%,
+    rgba(255, 255, 255, 0.9) 96%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Contorno do olho, no centro. */
+.cartao-auvp__olho {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 52%;
+  aspect-ratio: 346 / 215;
+  transform: translate(-50%, -50%);
+}
+
+.cartao-auvp__olho svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cartao-auvp__olho-base {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 7;
+}
+
+/* O mesmo brilho percorrendo o traçado do olho. */
+.cartao-auvp__olho-brilho {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 18 100;
+  stroke-dashoffset: calc(var(--cartao-auvp-t) * -100);
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
+}
+
+/* Bandeira, em prata, no canto inferior direito. */
+.cartao-auvp__bandeira {
+  position: absolute;
+  right: 9px;
+  bottom: 10px;
+  z-index: 1;
+  width: 21px;
+  height: 13px;
+}
+
+.cartao-auvp__bandeira::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  padding: 1px;
+  background: conic-gradient(
+    from calc(var(--cartao-auvp-t) * 360deg),
+    transparent 0%,
+    transparent 82%,
+    rgba(255, 255, 255, 0.95) 92%,
+    #fff 94%,
+    rgba(255, 255, 255, 0.95) 96%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.cartao-auvp__circulo {
+  position: absolute;
+  top: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+
+.cartao-auvp__circulo--esq {
+  left: 0;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.cartao-auvp__circulo--dir {
+  left: 8px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartao-auvp {
+    animation: none;
+  }
+}
