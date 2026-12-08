@@ -1,14 +1,16 @@
 /**
  * Monta o site completo em `dist/`:
  *
- *     dist/index.html        LP da Escola (Vite), com assets/, fonts/ e
- *                            ~partytown/ na raiz
- *     dist/escola/           só um redirecionamento para a raiz, para
+ *     dist/index.html        home: a página institucional (Vite + React),
+ *                            copiada de dist/institucional/
+ *     dist/institucional/    assets do institucional; o index.html dela só
+ *                            redireciona para a raiz
+ *     dist/assets/, fonts/,  build da antiga LP da Escola, que saiu do ar
+ *     imagens/ etc.          (dez/2026) mas leva à raiz os arquivos públicos
+ *                            que as outras páginas usam
+ *     dist/escola/, wpp/     só um redirecionamento para a raiz, para
  *                            links antigos (a Vercel redireciona antes)
- *     dist/institucional/    página institucional (Vite + React)
  *     dist/auvp-sempre/      página da AUVP Sempre (HTML puro, copiada)
- *     dist/wpp/              cópia da LP da Escola para campanhas de
- *                            WhatsApp (ver `wpp-routing.js` da Escola)
  *     dist/<pagina>/         demais páginas clonadas do WordPress (idem),
  *                            com a base comum em dist/comum/
  *     dist/a/<aula>/         aulas gratuitas em vídeo (HTML puro, copiadas)
@@ -113,27 +115,31 @@ function run(workspace, env) {
 
 await rm(dist, { recursive: true, force: true });
 
+// O institucional é a home (dez/2026). Ele é montado em /institucional/, onde
+// ficam seus assets, mas o canonical, o og:url e os dados estruturados já
+// apontam para a raiz. O index.html dele é copiado para a raiz mais abaixo.
 run("institucional", {
   BASE_PATH: `${base}/institucional/`,
   BUILD_OUT_DIR: path.join(dist, "institucional"),
-  ...(siteUrl && { VITE_SITE_URL: `${siteUrl}/institucional` }),
+  ...(siteUrl && { VITE_SITE_URL: siteUrl }),
 });
 
-// A Escola é a página da raiz. Vai depois da institucional porque não limpa a
-// pasta de saída (emptyOutDir: false no vite.config.js dela).
+// A LP da Escola saiu do ar, mas o build dela continua: o public/ dela leva à
+// raiz os ícones, as fontes e as imagens que as outras páginas usam. O
+// index.html que ela gera é substituído pelo do institucional logo abaixo.
+// Vai depois da institucional porque não limpa a pasta de saída
+// (emptyOutDir: false no vite.config.js dela).
 run("escola", {
   BASE_PATH: `${base}/`,
   BUILD_OUT_DIR: dist,
 });
 
-// /wpp/: a mesma LP da Escola, para campanhas que mandam o lead ao WhatsApp.
-// Quem troca os links do formulário pelo WhatsApp (em dia útil) é o
-// escola/src/wpp-routing.js, que só age neste endereço. A cópia fica um nível
-// abaixo da raiz, por isso os caminhos relativos ganham um `../`.
+// /wpp/ era a cópia da LP da Escola para campanhas de WhatsApp. Agora leva à
+// home, para os links de campanha não quebrarem.
 await mkdir(path.join(dist, "wpp"), { recursive: true });
 await writeFile(
   path.join(dist, "wpp/index.html"),
-  umNivelAbaixo(await readFile(path.join(dist, "index.html"), "utf8")),
+  redirecionamentoParaRaiz("AUVP", "Esta página mudou. Continue pelo"),
 );
 
 await mkdir(dist, { recursive: true });
@@ -163,24 +169,7 @@ for (const pasta of paginasEstaticas) {
 await mkdir(path.join(dist, "escola"), { recursive: true });
 await writeFile(
   path.join(dist, "escola/index.html"),
-  `<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <title>AUVP Escola</title>
-    <meta name="robots" content="noindex" />
-    <meta http-equiv="refresh" content="0; url=../" />
-    <style>
-      p { text-wrap: pretty; }
-      h1 { text-wrap: balance; }
-    </style>
-    <script>location.replace("../" + location.search + location.hash);</script>
-  </head>
-  <body>
-    <p>A página da Escola mudou para <a href="../">o início do site</a>.</p>
-  </body>
-</html>
-`,
+  redirecionamentoParaRaiz("AUVP Escola", "A página da Escola mudou para"),
 );
 // O Pages processa o site com Jekyll por padrão, e o Jekyll ignora pastas
 // iniciadas por underscore. Nada aqui depende disso hoje, mas desligar evita
@@ -216,6 +205,22 @@ if (siteUrl) {
     if (novo !== html) await writeFile(caminho, novo);
   }
 }
+
+// Home = institucional. Roda depois das imagens de compartilhamento, para o
+// og:image já sair com o endereço de /institucional/. Os links relativos sobem
+// um nível. Em /institucional/ fica só o redirecionamento para a raiz (a Vercel
+// e a AWS redirecionam antes, pelo vercel.json; este arquivo cobre o Pages).
+await writeFile(
+  path.join(dist, "index.html"),
+  umNivelAcima(
+    await readFile(path.join(dist, "institucional/index.html"), "utf8"),
+    "institucional",
+  ),
+);
+await writeFile(
+  path.join(dist, "institucional/index.html"),
+  redirecionamentoParaRaiz("AUVP", "A página institucional agora fica no"),
+);
 
 // Versões B montadas a partir de outra página. Ver `versoesMontadas`.
 for (const [pagina, origem] of Object.entries(versoesMontadas)) {
@@ -299,23 +304,46 @@ if (experimentos.tests.length) {
 console.log(`\nSite montado em ${dist} (base "${base || "/"}")`);
 
 /**
- * Ajusta o HTML de uma página da raiz para servir uma pasta abaixo: caminhos
- * relativos em href, src e nas imagens de compartilhamento ganham `../`.
- * Endereços absolutos, âncoras e `mailto:`/`tel:` ficam como estão.
+ * Ajusta o HTML de uma página de `pasta` para servir na raiz: caminhos
+ * relativos em href, src e nas imagens de compartilhamento passam a partir da
+ * raiz. Endereços absolutos, âncoras e `mailto:`/`tel:` ficam como estão.
  */
-function umNivelAbaixo(html) {
+function umNivelAcima(html, pasta) {
   const relativo = (valor) => !/^(?:[a-z][a-z0-9+.-]*:|\/|#|\?)/i.test(valor);
+  // `../x` sobe para a raiz e vira `x`; o resto continua dentro de `pasta`.
+  const ajustar = (valor) =>
+    valor.startsWith("../")
+      ? valor.slice(3)
+      : `${pasta}/${valor.replace(/^\.\//, "")}`;
   return html
     .replace(/(\s(?:href|src)=")([^"]*)(")/g, (tudo, antes, valor, depois) =>
-      valor && relativo(valor)
-        ? `${antes}../${valor.replace(/^\.\//, "")}${depois}`
-        : tudo,
+      valor && relativo(valor) ? antes + ajustar(valor) + depois : tudo,
     )
     .replace(
       /(<meta\s+(?:property|name)="(?:og:image|twitter:image)"\s+content=")([^"]+)(")/g,
       (tudo, antes, valor, depois) =>
-        relativo(valor)
-          ? `${antes}../${valor.replace(/^\.\//, "")}${depois}`
-          : tudo,
+        relativo(valor) ? antes + ajustar(valor) + depois : tudo,
     );
+}
+
+/** Página mínima que manda o visitante para a raiz, mantendo query e âncora. */
+function redirecionamentoParaRaiz(titulo, texto) {
+  return `<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>${titulo}</title>
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content="0; url=../" />
+    <style>
+      p { text-wrap: pretty; }
+      h1 { text-wrap: balance; }
+    </style>
+    <script>location.replace("../" + location.search + location.hash);</script>
+  </head>
+  <body>
+    <p>${texto} <a href="../">o início do site</a>.</p>
+  </body>
+</html>
+`;
 }

@@ -4,6 +4,17 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
 
+### Institucional vira a home (dez/2026)
+
+- **`/` passa a ser a página institucional**, na primeira versão: foto da
+  plateia, botão amarelo e "Aprenda a investir. Viva com liberdade.". A rodada
+  do Raul (botão verde, foto no púlpito e headline da Escola) foi desfeita.
+- **LP da Escola fora do ar.** O build dela continua, só pelo `public/` (ícones,
+  fontes e imagens que as outras páginas usam).
+- **Redirecionamentos para `/`**: `/institucional/` e `/wpp/` (antiga cópia da
+  LP para campanhas de WhatsApp), além do `/escola/`, que já redirecionava.
+  Canonical, `og:url` e dados estruturados do institucional apontam para a raiz.
+
 ### Fim do teste A/B Escola x institucional, 2ª rodada (nov/2026)
 
 - **Teste `escola-institucional-2` encerrado**: `/` volta a mostrar só a LP da

@@ -15,6 +15,16 @@
       "source": "/escola/:path+",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/institucional/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/wpp/",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [

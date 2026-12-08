@@ -1,15 +1,16 @@
 # Arquitetura
 
 Este documento trata da página institucional (`institucional/`). O repositório
-também abriga a LP da Escola (`escola/`, HTML + Vite + Tailwind 3), publicada
-na raiz do site, além da página da AUVP Sempre (`auvp-sempre/`) e das demais páginas
+também abriga a antiga LP da Escola (`escola/`, HTML + Vite + Tailwind 3), que
+saiu do ar em dez/2026 mas continua no build pelos arquivos do `public/` dela,
+além da página da AUVP Sempre (`auvp-sempre/`) e das demais páginas
 clonadas do WordPress, todas em HTML puro e copiadas sem build (base comum em
 `comum/`). Todas saem num único `dist/`; ver [docs/DEPLOY.md](DEPLOY.md).
 
 ```
 /
-├── institucional/      página institucional (Vite + React)
-├── escola/             LP da Escola (Vite, HTML puro), publicada na raiz
+├── institucional/      página institucional (Vite + React), a home do site
+├── escola/             antiga LP da Escola (fora do ar; o public/ vai à raiz)
 ├── scripts/            build.mjs, preview.mjs, esquadro.mjs
 ├── docs/, acervo/
 └── package.json        npm workspaces: um `npm ci` instala tudo
